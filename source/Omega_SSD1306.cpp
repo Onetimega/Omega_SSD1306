@@ -18,7 +18,7 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
-
+#include <cctype>
 
 #include <chrono>
 #include <thread>
@@ -112,34 +112,34 @@ static const uint8_t close_bracket [8] = {0x00, 0x00, 0x00, 0x42, 0x7e, 0x00, 0x
 static const uint8_t caret_circumflex [8] = {0x00, 0x08, 0x04, 0x02, 0x04, 0x08, 0x00, 0x00};    //94
 static const uint8_t underscore [8] = {0x00, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x00};          //95
 static const uint8_t grave_accent [8] = {0x00, 0x02, 0x04, 0x08, 0x00, 0x00, 0x00, 0x00};        //96
-
-static const uint8_t a [8] = {0x00, 0x7c, 0x12, 0x12, 0x12, 0x12, 0x7c, 0x00};                   //97
-static const uint8_t b [8] = {0x00, 0x7e, 0x4a, 0x4a, 0x4a, 0x4a, 0x34, 0x00};                   //98
-static const uint8_t c [8] = {0x00, 0x3c, 0x42, 0x42, 0x42, 0x42, 0x42, 0x00};                   //99
-static const uint8_t d [8] = {0x00, 0x7e, 0x42, 0x42, 0x42, 0x42, 0x3c, 0x00};                   //100
-static const uint8_t e [8] = {0x00, 0x7e, 0x52, 0x52, 0x52, 0x42, 0x42, 0x00};                   //101
-static const uint8_t f [8] = {0x00, 0x7e, 0x12, 0x12, 0x12, 0x02, 0x02, 0x00};                   //102
-static const uint8_t g [8] = {0x00, 0x3c, 0x42, 0x4a, 0x4a, 0x4a, 0x3a, 0x00};                   //103
-static const uint8_t h [8] = {0x00, 0x7e, 0x08, 0x08, 0x08, 0x08, 0x7e, 0x00};                   //104
-static const uint8_t i [8] = {0x00, 0x00, 0x42, 0x7e, 0x42, 0x00, 0x00, 0x00};                   //105
-static const uint8_t j [8] = {0x00, 0x72, 0x42, 0x42, 0x7e, 0x02, 0x02, 0x00};                   //106
-static const uint8_t k [8] = {0x00, 0x7e, 0x08, 0x14, 0x24, 0x42, 0x00, 0x00};                   //107
-static const uint8_t l [8] = {0x00, 0x7e, 0x40, 0x40, 0x40, 0x40, 0x40, 0x00};                   //108
-static const uint8_t m [8] = {0x00, 0x7e, 0x04, 0x08, 0x08, 0x04, 0x7e, 0x00};                   //109
-static const uint8_t n [8] = {0x00, 0x7e, 0x02, 0x0c, 0x30, 0x40, 0x7e, 0x00};                   //110
-static const uint8_t o [8] = {0x00, 0x3c, 0x42, 0x42, 0x42, 0x42, 0x3c, 0x00};                   //111
-static const uint8_t p [8] = {0x00, 0x7e, 0x12, 0x12, 0x12, 0x12, 0x0c, 0x00};                   //112
-static const uint8_t q [8] = {0x00, 0x3c, 0x42, 0x42, 0x52, 0x62, 0x3c, 0x00};                   //113
-static const uint8_t r [8] = {0x00, 0x7e, 0x12, 0x12, 0x32, 0x52, 0x0c, 0x00};                   //114
-static const uint8_t s [8] = {0x00, 0x4c, 0x4a, 0x4a, 0x4a, 0x4a, 0x32, 0x00};                   //115
-static const uint8_t t [8] = {0x00, 0x02, 0x02, 0x02, 0x7e, 0x02, 0x02, 0x00};                   //116
-static const uint8_t u [8] = {0x00, 0x3e, 0x40, 0x40, 0x40, 0x40, 0x3e, 0x00};                   //117
-static const uint8_t v [8] = {0x00, 0x0e, 0x30, 0x40, 0x40, 0x30, 0x0e, 0x00};                   //118
-static const uint8_t w [8] = {0x00, 0x7e, 0x20, 0x10, 0x10, 0x20, 0x7e, 0x00};                   //119
-static const uint8_t x [8] = {0x00, 0x42, 0x24, 0x18, 0x18, 0x24, 0x42, 0x00};                   //120
-static const uint8_t y [8] = {0x00, 0x02, 0x04, 0x08, 0x78, 0x04, 0x02, 0x00};                   //121
-static const uint8_t z [8] = {0x00, 0x62, 0x52, 0x52, 0x4a, 0x4a, 0x46, 0x00};                   //122
-
+/*
+   static const uint8_t a [8] = {0x00, 0x7c, 0x12, 0x12, 0x12, 0x12, 0x7c, 0x00};                   //97
+   static const uint8_t b [8] = {0x00, 0x7e, 0x4a, 0x4a, 0x4a, 0x4a, 0x34, 0x00};                   //98
+   static const uint8_t c [8] = {0x00, 0x3c, 0x42, 0x42, 0x42, 0x42, 0x42, 0x00};                   //99
+   static const uint8_t d [8] = {0x00, 0x7e, 0x42, 0x42, 0x42, 0x42, 0x3c, 0x00};                   //100
+   static const uint8_t e [8] = {0x00, 0x7e, 0x52, 0x52, 0x52, 0x42, 0x42, 0x00};                   //101
+   static const uint8_t f [8] = {0x00, 0x7e, 0x12, 0x12, 0x12, 0x02, 0x02, 0x00};                   //102
+   static const uint8_t g [8] = {0x00, 0x3c, 0x42, 0x4a, 0x4a, 0x4a, 0x3a, 0x00};                   //103
+   static const uint8_t h [8] = {0x00, 0x7e, 0x08, 0x08, 0x08, 0x08, 0x7e, 0x00};                   //104
+   static const uint8_t i [8] = {0x00, 0x00, 0x42, 0x7e, 0x42, 0x00, 0x00, 0x00};                   //105
+   static const uint8_t j [8] = {0x00, 0x72, 0x42, 0x42, 0x7e, 0x02, 0x02, 0x00};                   //106
+   static const uint8_t k [8] = {0x00, 0x7e, 0x08, 0x14, 0x24, 0x42, 0x00, 0x00};                   //107
+   static const uint8_t l [8] = {0x00, 0x7e, 0x40, 0x40, 0x40, 0x40, 0x40, 0x00};                   //108
+   static const uint8_t m [8] = {0x00, 0x7e, 0x04, 0x08, 0x08, 0x04, 0x7e, 0x00};                   //109
+   static const uint8_t n [8] = {0x00, 0x7e, 0x02, 0x0c, 0x30, 0x40, 0x7e, 0x00};                   //110
+   static const uint8_t o [8] = {0x00, 0x3c, 0x42, 0x42, 0x42, 0x42, 0x3c, 0x00};                   //111
+   static const uint8_t p [8] = {0x00, 0x7e, 0x12, 0x12, 0x12, 0x12, 0x0c, 0x00};                   //112
+   static const uint8_t q [8] = {0x00, 0x3c, 0x42, 0x42, 0x52, 0x62, 0x3c, 0x00};                   //113
+   static const uint8_t r [8] = {0x00, 0x7e, 0x12, 0x12, 0x32, 0x52, 0x0c, 0x00};                   //114
+   static const uint8_t s [8] = {0x00, 0x4c, 0x4a, 0x4a, 0x4a, 0x4a, 0x32, 0x00};                   //115
+   static const uint8_t t [8] = {0x00, 0x02, 0x02, 0x02, 0x7e, 0x02, 0x02, 0x00};                   //116
+   static const uint8_t u [8] = {0x00, 0x3e, 0x40, 0x40, 0x40, 0x40, 0x3e, 0x00};                   //117
+   static const uint8_t v [8] = {0x00, 0x0e, 0x30, 0x40, 0x40, 0x30, 0x0e, 0x00};                   //118
+   static const uint8_t w [8] = {0x00, 0x7e, 0x20, 0x10, 0x10, 0x20, 0x7e, 0x00};                   //119
+   static const uint8_t x [8] = {0x00, 0x42, 0x24, 0x18, 0x18, 0x24, 0x42, 0x00};                   //120
+   static const uint8_t y [8] = {0x00, 0x02, 0x04, 0x08, 0x78, 0x04, 0x02, 0x00};                   //121
+   static const uint8_t z [8] = {0x00, 0x62, 0x52, 0x52, 0x4a, 0x4a, 0x46, 0x00};                   //122
+   */
 
 struct ascii_chars {
     const uint8_t* characters[128];
@@ -220,44 +220,35 @@ void init_ascii() {
     indexes.characters[94] = caret_circumflex;
     indexes.characters[95] = underscore;
     indexes.characters[96] = grave_accent;
-
-    indexes.characters[97] = a;
-    indexes.characters[98] = b;
-    indexes.characters[99] = c;
-    indexes.characters[100] = d;
-    indexes.characters[101] = e;
-    indexes.characters[102] = f;
-    indexes.characters[103] = g;
-    indexes.characters[104] = h;
-    indexes.characters[105] = i;
-    indexes.characters[106] = j;
-    indexes.characters[107] = k;
-    indexes.characters[108] = l;
-    indexes.characters[109] = m;
-    indexes.characters[110] = n;
-    indexes.characters[111] = o;
-    indexes.characters[112] = p;
-    indexes.characters[113] = q;
-    indexes.characters[114] = r;
-    indexes.characters[115] = s;
-    indexes.characters[116] = t;
-    indexes.characters[117] = u;
-    indexes.characters[118] = v;
-    indexes.characters[119] = w;
-    indexes.characters[120] = x;
-    indexes.characters[121] = y;
-    indexes.characters[122] = z;        
-
+    /*
+       indexes.characters[97] = a;
+       indexes.characters[98] = b;
+       indexes.characters[99] = c;
+       indexes.characters[100] = d;
+       indexes.characters[101] = e;
+       indexes.characters[102] = f;
+       indexes.characters[103] = g;
+       indexes.characters[104] = h;
+       indexes.characters[105] = i;
+       indexes.characters[106] = j;
+       indexes.characters[107] = k;
+       indexes.characters[108] = l;
+       indexes.characters[109] = m;
+       indexes.characters[110] = n;
+       indexes.characters[111] = o;
+       indexes.characters[112] = p;
+       indexes.characters[113] = q;
+       indexes.characters[114] = r;
+       indexes.characters[115] = s;
+       indexes.characters[116] = t;
+       indexes.characters[117] = u;
+       indexes.characters[118] = v;
+       indexes.characters[119] = w;
+       indexes.characters[120] = x;
+       indexes.characters[121] = y;
+       indexes.characters[122] = z;        
+       */
 }
-
-
-
-
-
-
-
-
-
 
 
 
@@ -275,18 +266,15 @@ void contrast_set(uint8_t value){
 
 
 
-void clear_display(){
-    uint8_t empty_bytes[1025] = {0};
+void clear_display(bool inversion){
 
-    memcpy(framebuffer, empty_bytes, 1025);
-    framebuffer[0] = 0x40;
+    memset(framebuffer + 1, inversion ? 0xFF : 0x00, 1024);
     write(fd, framebuffer, 1025);
+
 }
 
-void fb_clear_display(){
-    uint8_t empty_bytes[1024] = {0};
-    memcpy(&framebuffer[1], empty_bytes, 1024);
-
+void fb_clear_display(bool inversion){
+    memset(framebuffer + 1, inversion ? 0xFF : 0x00, 1024);
 }
 
 
@@ -300,9 +288,6 @@ void flush_display(){
 }
 
 
-void flush_command(){
-    uint8_t payload{};
-}
 
 
 
@@ -327,10 +312,43 @@ int init_i2c_display(int address){
     return 0;
 }
 
+void pixel_display(uint16_t x, uint16_t y, bool inversion){
+
+    if (x < 0 || x >= 128 || y < 0 || y >= 64) return;
+
+    uint16_t page = y >> 3;              // y / 8
+    uint16_t bit  = y & 0x07;            // y % 8
+                                         //uint16_t index = page * 128 + x + 1;
+    uint16_t index = (page << 7) + x + 1;
+
+    if(inversion == 0){
+        framebuffer[index] |= (1 << bit);
+    }else{
+        framebuffer[index] &= ~(1 << bit);
+    }
+
+}
+
+//both scanline_display's are personal use, not intended to be official, use them at your own risk
+void scanline_display_sub(uint16_t x1, uint16_t x2, uint16_t y, bool inversion){
+    for(int i = x1; i >= x2; --i){
+
+        pixel_display(i, y, inversion);
+
+    }
+}
+
+void scanline_display_sum(uint16_t x1, uint16_t x2, uint16_t y, bool inversion){
+    for(int i = x1; i <= x2; ++i){
+
+        pixel_display(i, y, inversion);
+
+    }
+}
+//----
 
 
-
-void text_display(const char* text_input, int x, int y){
+void text_display(const char* text_input, int x, int y, bool inversion){
 
     if(y > 7) { y = 7; }
     if(x > 15) { x = 15; }
@@ -354,6 +372,7 @@ void text_display(const char* text_input, int x, int y){
     for (int i = 0; text_chars[i] != '\0'; ++i){
         if(cell_x > 127) break;
         char c = text_chars[i];
+        c = (char)toupper(c);
         const uint8_t* byte_data = nullptr;
 
 
@@ -369,8 +388,14 @@ void text_display(const char* text_input, int x, int y){
             byte_data = indexes.characters[(const uint8_t)c];
         }
 
+        if(inversion == 0){
 
-        memcpy(&framebuffer[1 + cell_x + cell_y], byte_data, 8);
+            memcpy(&framebuffer[1 + cell_x + cell_y], byte_data, 8);
+        }else{
+            for(int col = 0; col < 8; col++){
+                framebuffer[1 + cell_x + cell_y + col] = ~byte_data[col];
+            }
+        }
         cell_x+=8;
     }
 
@@ -379,7 +404,71 @@ void text_display(const char* text_input, int x, int y){
 }
 
 
-void transparent_text_display(const char* text_input, int x, int y){
+void complex_text_display(const char* text_input, int x, int y, bool inversion){
+    //if(y > 63) { y = 63; }
+    //if(x > 127) { x = 127; }
+
+    //if(y < 0) { y = 0; }
+    //if(x < 0) { x = 0; }
+
+
+    int string_length = 128;
+    char text_chars[string_length] = {};
+
+    strncpy(text_chars, text_input, 127);
+    text_chars[127] = '\0';
+
+
+   // int cell_x = x * 8;
+   // int cell_y = y * 128;
+        int cell_x = 0;
+    for(int i = 0; text_chars[i] != '\0'; ++i){
+        //if(cell_x > 127) break;
+        char c = text_chars[i];
+        c = (char)toupper(c);
+
+        const uint8_t* byte_data = nullptr;
+
+        byte_data = indexes.characters[(const uint8_t)c];
+
+
+        uint16_t column_pages = 15 >> 3;
+
+        for(uint16_t col = 0; col < 8; col++){
+            for(uint16_t page = 0; page < column_pages; page++){
+
+                uint8_t sprite_bytes = byte_data[col + (page << 3)];
+
+                for (uint8_t bit_data= 0; bit_data < 8; bit_data++){
+
+                    if(((page << 3) + bit_data) >= 8){
+                        break;
+                    }
+
+                    if(sprite_bytes & (1 << bit_data)){
+
+                        pixel_display(x + col, y + (page * 8) + bit_data, inversion);
+
+                    }
+
+                }
+
+            }
+        }
+         
+
+        x+=8;
+
+    }
+
+
+}
+
+
+
+
+
+void transparent_text_display(const char* text_input, int x, int y, bool inversion){
 
     if(y > 7) { y = 7; }
     if(x > 15) { x = 15; }
@@ -403,6 +492,7 @@ void transparent_text_display(const char* text_input, int x, int y){
     for (int i = 0; text_chars[i] != '\0'; ++i){
         if(cell_x > 127) break;
         char c = text_chars[i];
+        c = (char)toupper(c);
         const uint8_t* byte_data = nullptr;
 
 
@@ -422,9 +512,11 @@ void transparent_text_display(const char* text_input, int x, int y){
 
         for(int col = 0; col<8; col++){
 
-            int fb_index = 1 + cell_x + cell_y + col;
-            framebuffer[fb_index] |= byte_data[col];
-
+            if(inversion == 0){
+                framebuffer[1 + cell_x + cell_y + col] |= byte_data[col];
+            }else{
+                framebuffer[1 + cell_x + cell_y + col] ^= byte_data[col];
+            }
         }
 
 
@@ -437,7 +529,7 @@ void transparent_text_display(const char* text_input, int x, int y){
 
 
 
-void sequential_text_display(const char* text_input, int x, int y, int c_delay){
+void sequential_text_display(const char* text_input, int x, int y, int c_delay, bool inversion){
 
     if(y > 7) { y = 7; }
     if(x > 15) { x = 15; }
@@ -457,6 +549,7 @@ void sequential_text_display(const char* text_input, int x, int y, int c_delay){
     for (int i = 0; text_chars[i] != '\0'; ++i){
         if(cell_x > 127) break;
         char c = text_chars[i];
+        c = (char)toupper(c);
         const uint8_t* byte_data = nullptr;
 
 
@@ -472,8 +565,15 @@ void sequential_text_display(const char* text_input, int x, int y, int c_delay){
             byte_data = indexes.characters[(const uint8_t)c];
         }
 
+        if(inversion == 0){
+            memcpy(&framebuffer[1 + cell_x + cell_y], byte_data, 8);
+        }else{
+            for(int col = 0; col<8; col++){
+                framebuffer[cell_x + cell_y + col + 1] = ~byte_data[col];
+            }
+        }
 
-        memcpy(&framebuffer[1 + cell_x + cell_y], byte_data, 8);
+
         flush_display();
         cell_x+=8;
         delay(c_delay);
@@ -488,19 +588,9 @@ void sequential_text_display(const char* text_input, int x, int y, int c_delay){
 
 
 
-void pixel_display(uint16_t x, uint16_t y){
 
-    if (x < 0 || x >= 128 || y < 0 || y >= 64) return;
 
-    uint16_t page = y >> 3;              // y / 8
-    uint16_t bit  = y & 0x07;            // y % 8
-    uint16_t index = page * 128 + x + 1;
-
-    framebuffer[index] |= (1 << bit);
-
-}
-
-void line_display(int x1, int y1, int x2, int y2){
+void line_display(int x1, int y1, int x2, int y2, bool inversion){
 
 
     if (x1 > x2){
@@ -526,7 +616,11 @@ void line_display(int x1, int y1, int x2, int y2){
         p = 2 * dy - dx;
 
         for(int i = 0; i <= dx; i++){
-            pixel_display(x1 + i, y);
+            if(inversion == 0){
+                pixel_display(x1 + i, y, 0);
+            }else{
+                pixel_display(x1 + i, y, 1);
+            }
 
             if (p >= 0){
                 y += dir_y;
@@ -565,7 +659,11 @@ void line_display(int x1, int y1, int x2, int y2){
             p = 2 * dx - dy;
 
             for(int i = 0; i <= dy; i++){
-                pixel_display(x, y1 + i);
+                if(inversion == 0){
+                    pixel_display(x, y1 + i, 0);
+                }else{
+                    pixel_display(x, y1 + i, 1);
+                }
 
                 if (p >= 0){
                     x += dir_x;
@@ -584,45 +682,55 @@ void line_display(int x1, int y1, int x2, int y2){
 
 }
 
+void rectangle_display(int x, int y, int width, int height, bool inversion){
 
-void rectangle_display(int x, int y, int width, int height, bool fill){
+     for(int i = 0; i <= width; ++i){
+        pixel_display(x + i, y, inversion);
+        pixel_display(x + i, y + height, inversion);
+    }
 
-    line_display(x, y, x + width, y);
-    line_display(x, y, x, y + height);
-
-    line_display(x, y + height, x + width, y + height);
-    line_display(x + width, y, x + width, y + height);
-
-    if(fill == true){
-        for (int i = 0; i < height; i++){
-            line_display(x, y + 1 + i, x + width, y + 1 + i);
-        }
+    for(int j = 0; j <= height; ++j){
+        pixel_display(x, y + j, inversion);
+        pixel_display(x + width, y + j, inversion);
     }
 
 
 }
 
-void quadrilateral_display(int x1, int y1, int x2, int y2, int x3, int y3, int x4, int y4){
-    line_display(x1,y1, x2,y2);
-    line_display(x2,y2, x3,y3);
-    line_display(x3,y3, x4,y4);
-    line_display(x4,y4, x1,y1);
+void filled_rectangle_display(int x, int y, int width, int height, bool inversion){
+
+    for(int j = 0; j <= height; ++j){
+        for(int i = 0; i <= width; ++i){
+            pixel_display(x + i, y + j, inversion);
+        
+        }
+    }
+
 }
 
-void circle_display(int xc, int yc, int r){
+void quadrilateral_display(int x1, int y1, int x2, int y2, int x3, int y3, int x4, int y4, bool inversion){
+    line_display(x1,y1, x2,y2, inversion);
+    line_display(x2,y2, x3,y3, inversion);
+    line_display(x3,y3, x4,y4, inversion);
+    line_display(x4,y4, x1,y1, inversion);
+}
+
+
+
+void circle_display(int xc, int yc, int r, bool inversion){
 
     int x = 0;
     int y = r;
     int p = 1 - r;
 
-    pixel_display(xc + x, yc + y);
-    pixel_display(xc - x, yc + y);
-    pixel_display(xc + x, yc - y);
-    pixel_display(xc - x, yc - y);
-    pixel_display(xc + y, yc + x);
-    pixel_display(xc - y, yc + x);
-    pixel_display(xc + y, yc - x);
-    pixel_display(xc - y, yc - x);
+    pixel_display(xc + x, yc + y, inversion);
+    pixel_display(xc - x, yc + y, inversion);
+    pixel_display(xc + x, yc - y, inversion);
+    pixel_display(xc - x, yc - y, inversion);
+    pixel_display(xc + y, yc + x, inversion);
+    pixel_display(xc - y, yc + x, inversion);
+    pixel_display(xc + y, yc - x, inversion);
+    pixel_display(xc - y, yc - x, inversion);
 
     while (x < y) {
         x++;
@@ -637,31 +745,63 @@ void circle_display(int xc, int yc, int r){
         }
 
 
-        pixel_display(xc + x, yc + y); 
-        pixel_display(xc - x, yc + y);
-        pixel_display(xc + x, yc - y);
-        pixel_display(xc - x, yc - y);
-        pixel_display(xc + y, yc + x);
-        pixel_display(xc - y, yc + x);
-        pixel_display(xc + y, yc - x);
-        pixel_display(xc - y, yc - x);
+        pixel_display(xc + x, yc + y, inversion); 
+        pixel_display(xc - x, yc + y, inversion);
+        pixel_display(xc + x, yc - y, inversion);
+        pixel_display(xc - x, yc - y, inversion);
+        pixel_display(xc + y, yc + x, inversion);
+        pixel_display(xc - y, yc + x, inversion);
+        pixel_display(xc + y, yc - x, inversion);
+        pixel_display(xc - y, yc - x, inversion);
     }
 }
 
-void easy_triangle_display(uint16_t x, uint16_t y, uint16_t base, uint16_t height){
+void filled_circle_display(int xc, int yc, int r, bool inversion){
 
-    line_display(x, y, x + base, y);
-    line_display(x, y, x + (base>>1), y + height);
-    line_display(x + base, y, x + (base>>1), y + height);
+    int x = 0;
+    int y = r;
+    int p = 1 - r;
+
+  
+   scanline_display_sub(xc + y, xc - y, yc + x, inversion);
+        
+    while (x < y) {
+        x++;
+
+        if (p < 0) {
+
+            p += (x << 1) + 1;
+        } else {
+            y--;
+
+            p += ((x - y) << 1) + 1;
+        }
+   
+        
+        scanline_display_sub(xc + x, xc - x, yc + y, inversion);
+        scanline_display_sub(xc + x, xc - x, yc - y, inversion);
+        scanline_display_sub(xc + y, xc - y, yc + x, inversion);
+        scanline_display_sub(xc + y, xc - y, yc - x, inversion);
+
+    }
+
+}
+
+
+void easy_triangle_display(uint16_t x, uint16_t y, uint16_t base, uint16_t height, bool inversion){
+
+    line_display(x, y, x + base, y, inversion);
+    line_display(x, y, x + (base>>1), y + height, inversion);
+    line_display(x + base, y, x + (base>>1), y + height, inversion);
 
 
 }
 
 
-void triangle_display(int x1, int y1, int x2, int y2, int x3, int y3){
-    line_display(x1,y1, x2,y2);
-    line_display(x2,y2, x3,y3);
-    line_display(x3,y3, x1,y1);
+void triangle_display(int x1, int y1, int x2, int y2, int x3, int y3, bool inversion){
+    line_display(x1,y1, x2,y2, inversion);
+    line_display(x2,y2, x3,y3, inversion);
+    line_display(x3,y3, x1,y1, inversion);
 }
 
 
@@ -669,7 +809,7 @@ void image_display(uint8_t image_array[1024]){
     memcpy(&framebuffer[1], image_array, 1024);
 }
 
-void sprite_display(uint16_t x, uint16_t y, uint8_t *sprite_data, uint16_t width, uint16_t height){
+void sprite_display(uint16_t x, uint16_t y, uint8_t *sprite_data, uint16_t width, uint16_t height, bool inversion){
     uint16_t column_pages = (height + 7) / 8;
 
     for(uint16_t col = 0; col < width; col++){
@@ -685,10 +825,10 @@ void sprite_display(uint16_t x, uint16_t y, uint8_t *sprite_data, uint16_t width
 
                 if(sprite_bytes & (1 << bit_data)){
 
-                    pixel_display(x + col, y + (page * 8) + bit_data);
+                    pixel_display(x + col, y + (page * 8) + bit_data, inversion);
 
                 }
-            
+
             }
 
         }

@@ -82,11 +82,12 @@ int main(){
     }
 ```    
 
-#### text_display(const char* text, int x, int y);
+#### text_display(const char* text, int x, int y, bool inversion);
 Prints basic text on display on a 8x8 grid across the whole screen, uses const char*, so 
 you must convert whatever data type you use to the proper data type before printing anything here.
 
 The whole display is divided in a  16x8 grid, where coordinates range from x(0-15) and y(0-7).
+
 
 Example:
 ```cpp
@@ -101,7 +102,7 @@ int main(){
 }
 ```
 
-#### transparent_text_display(const char* text, int x, int y);
+#### transparent_text_display(const char* text, int x, int y, bool inversion);
 It's basically the same as text_display, but it will not draw the black background
 behind each character cell, useful if you don't want black squares over your renders, usage is
 exactly the same as text_display().
@@ -120,7 +121,7 @@ int main(){
 }
 ```
 
-#### sequential_text_display(const char* text, int x, int y, int c_delay);
+#### sequential_text_display(const char* text, int x, int y, int c_delay, bool inversion);
 Prints your text character by character, note that the smallest delay is defined by i2c bus speed
 itself, so, using a 1ms doesn't mean you'll get exactly 1ms delay between each sequence. This
 function also forces dumping the framebuffer to display, so you don't have to use flush_delay(); 
@@ -137,7 +138,7 @@ int main(){
 }
 ```
 
-#### pixel_display(uint16_t x, uint16_t y);
+#### pixel_display(uint16_t x, uint16_t y, bool inversion);
 Turns on a single pixel at given coordinates in a 128x64 canvas, x value range is 0-127,
 y value range is 0-63.
 
@@ -154,7 +155,7 @@ int main(){
 }
 ```
 
-#### line_display(int x1, int y1, int x2, int y2);
+#### line_display(int x1, int y1, int x2, int y2, bool inversion);
 Draws a line from point "A" to point "B".
 
 Example: 
@@ -170,9 +171,8 @@ int main(){
 ```
 
 
-#### rectangle_display(int x, int y, int width, int height, bool fill);
-Draws a rectangle from given coordinates, can be filled if fill parameter is "1", defaults to
-no fill if left empty.
+#### rectangle_display(int x, int y, int width, int height, bool inversion);
+Draws a rectangle on given coordinates.
 
 Example:
 ```cpp
@@ -180,15 +180,27 @@ int main(){
     init_i2c_display(0x3c);
     fb_clear_display();
 
-    rectangle_display(0,0, 32,16); //draws a hollow rectangle 
-    rectangle_display(64,16, 32,16, 1); //draws a rectangle, but with filling
+    rectangle_display(0,0, 32,16); 
 
     flush_display();
     }
 ```
+#### filled_rectangle_display(int x, int y, int width, int height, bool inversion);
+Draws a filled rectangle on given coordinates.
 
+Example: 
+```cpp
+int main(){
+    init_i2c_display(0x3c);
+    fb_clear_display();
 
-#### circle_display(int xc, int yc, int r);
+    filled_rectangle_display(0,0, 32,16);
+    
+    flush_display();
+    }
+```
+
+#### circle_display(int xc, int yc, int r, bool inversion);
 Draws a circle of given radius at given coordinates.
 
 Example: 
@@ -197,11 +209,26 @@ int main(){
     init_i2c_display(0x3c);
     fb_clear_display();
 
-    circle_display(64,32, 24); //draws a circle at the center of the screen
+    circle_display(64,32, 24); 
 
     flush_display();
-    }
+}
 ```
+
+#### filled_circle_display(int xc, int yc, int r, bool inversion);
+Draws a filled circle of given radius at given coordinates
+```cpp
+int main(){
+    init_i2c_display(0x3c);
+    fb_clear_display();
+
+    filled_circle_display(64,32, 24);
+
+    flush_display();
+}
+
+```
+
 #### triangle_display(int x1, int y1, int x2, int y2, int x3, int y3);
 Draws a triangle by connecting the three given coordinates.
 
@@ -318,7 +345,7 @@ int main(){
 }
 
 ```
-#### sprite_display(uint16_t x, uint16_t y, uint8_t *sprite_data, uint16_t width, uint16_t height);
+#### sprite_display(uint16_t x, uint16_t y, uint8_t *sprite_data, uint16_t width, uint16_t height, bool inversion);
 Renders an image of given dimensions at indicated coordinates.
 
 Example:
@@ -337,6 +364,12 @@ int main(){
     }
 
 ```
+#### Inverting Colors
+For most drawing functions, you can now invert their colors by adding a TRUE statement
+at the end of the function, it is always FALSE by default, so if you don't add anything, 
+normal drawing mode is used.
+
+It currently works for all drawing functions except image_display()
 
 ## License
 
