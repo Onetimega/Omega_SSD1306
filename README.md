@@ -10,15 +10,10 @@ This project was made mainly to learn basics about graphics and
 communication protocols, but I plan to expand it to a more complete 
 library in the future.
 
-- It can render basic 8x8 grid text
-- Draw points on a virtual 128x64 canvas
-- Draw lines, rectangles, triangles, circles and a few more shapes
-- It features a simple framebuffer, where its control byte is embedded at the first position
-- Uses /dev/i2c-1 device to communicate to the display
 
 ## Images
-![img1](assets/images/img6.jpg)
-![img2](assets/images/img2.jpg)
+![img1](assets/images/img_1.jpg)
+![img2](assets/images/img_2.jpg)
 
 ## Project Usage 
 
@@ -33,7 +28,7 @@ sudo raspi-config
 ```
 
 ### Build
-In order to build the project, I provided a simple script called build.sh at the project root,
+To build the project, I provided a simple script called build.sh at the project root,
 run:
 ```bash
 ./build.sh
@@ -53,7 +48,7 @@ from build/ and include/ folder to your own project.
 In your program, you include the library using: 
 
 ```cpp
-#include "include/Omega_SSD1306.h"
+#include "Omega_SSD1306.h"
 ```
 and compile by linking libOmega_SSD1306.a accordingly to your prefered compiler
 (remember to properly format your #include line depending on your project's file tree).
